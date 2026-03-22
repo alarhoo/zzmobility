@@ -1,0 +1,41 @@
+<c:FragmentDefinition
+	xmlns:form="sap.ui.layout.form"
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core">
+	<Dialog
+		title="{i18n>About}"
+		icon="sap-icon://information">
+		<content>
+			<FlexBox
+				direction="Column"
+				alignItems="Center">
+				<Image
+					alt="{i18n>Logo}"
+					src="/sap/bc/ui5_ui5/sap/zzmobility/img/BWWB_LOGO.png"
+					height="100px" />
+				<Title
+					level="H5"
+					class="sapUiSmallMarginBottom"
+					text="{helper>/copyrightText}" />
+			</FlexBox>
+			<form:SimpleForm
+				layout="ResponsiveGridLayout"
+				labelSpanS="4"
+				labelSpanM="4">
+				<form:content>
+					<Label text="{i18n>Name}" />
+					<Text text="{i18n>appTitle}" />
+					<Label text="{i18n>Version}" />
+					<Text text="{i18n>VersionNum}" />
+					<Label text="{i18n>Build}" />
+					<Text text="{i18n>BuildNum}" />
+				</form:content>
+			</form:SimpleForm>
+		</content>
+		<beginButton>
+			<Button
+				text="{i18n>Close}"
+				press="handleCloseAboutDialog" />
+		</beginButton>
+	</Dialog>
+</c:FragmentDefinition>

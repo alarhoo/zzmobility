@@ -1,0 +1,32 @@
+<c:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core">
+	<Dialog
+		title="{i18n>Fragment.HelpTitle}"
+		icon="sap-icon://information">
+		<content>
+			<Panel
+				headerText="{i18n>Fragment.PanelTitle}"
+				expandable="true"
+				expanded="true"
+				width="auto"
+				class="sapUiResponsiveMargin">
+				<List items="{config>/ModelData/helper/iconInfo}">
+					<items>
+						<StandardListItem
+							title="{config>title}"
+							description="{config>description}"
+							iconDensityAware="false"
+							iconInset="false"
+							icon="{config>icon}" />
+					</items>
+				</List>
+			</Panel>
+		</content>
+		<beginButton>
+			<Button
+				text="{i18n>Close}"
+				press="handleCloseInfoDialog" />
+		</beginButton>
+	</Dialog>
+</c:FragmentDefinition>

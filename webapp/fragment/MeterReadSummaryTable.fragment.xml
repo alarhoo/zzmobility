@@ -1,0 +1,48 @@
+<c:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:c="sap.ui.core">
+  <Table items="{
+    path: 'download>ZMobMeterReadSummary'
+  }">
+    <headerToolbar>
+      <Toolbar>
+        <content>
+          <Title text="{i18n>Detail.MeterReadSummary}" />
+        </content>
+      </Toolbar>
+    </headerToolbar>
+    <columns>
+      <Column>
+        <Text text="{i18n>Detail.MeterNumber}" />
+      </Column>
+      <Column
+        minScreenWidth="Tablet"
+        demandPopin="true"
+        popinDisplay="WithoutHeader">
+        <Text text="{i18n>Detail.Activity}" />
+      </Column>
+      <Column
+        minScreenWidth="Tablet"
+        demandPopin="true"
+        popinDisplay="WithoutHeader">
+        <Text text="{i18n>Detail.Reading}" />
+      </Column>
+      <Column>
+        <Text text="{i18n>Detail.DateLastRead}" />
+      </Column>
+    </columns>
+    <items>
+      <ColumnListItem>
+        <cells>
+          <ObjectIdentifier text="{download>Serialno}" />
+          <Text text="{download>Ilatx}" />
+          <Text text="{download>LastReading}" />
+          <Text text="{
+            path: 'download>LastRead',
+            formatter: '.formatter.formatEdmDate'
+          }" />
+        </cells>
+      </ColumnListItem>
+    </items>
+  </Table>
+</c:FragmentDefinition>

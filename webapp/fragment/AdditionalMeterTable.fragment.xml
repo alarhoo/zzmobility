@@ -1,0 +1,37 @@
+<c:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core">
+	<Table
+		items="{
+			path: 'download>ZMobAdditionalMeters'
+		}"
+		visible="{= ${download>ZMobAdditionalMeters/length} > 0 }">
+		<headerToolbar>
+			<Toolbar>
+				<content>
+					<Title text="{i18n>Detail.AdditionalMeter}" />
+				</content>
+			</Toolbar>
+		</headerToolbar>
+		<columns>
+			<Column>
+				<Text text="{i18n>Detail.MeterNumber}" />
+			</Column>
+			<Column>
+				<Text text="{i18n>Detail.DeviceCategory}" />
+			</Column>
+			<Column>
+				<Text text="{i18n>Detail.Reading}" />
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem>
+				<cells>
+					<ObjectIdentifier text="{download>Serialno}" />
+					<Text text="{download>Material}" />
+					<Text text="{download>Meterreadng}" />
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+</c:FragmentDefinition>

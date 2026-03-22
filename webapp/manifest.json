@@ -1,0 +1,205 @@
+{
+  "_version": "1.17.0",
+  "sap.app": {
+    "id": "bwwb.fiori.zzmobility",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.14.2",
+      "toolsId": "299e26a1-e9bb-49f0-aa4a-3c3d47914f7f"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZUTE_ERP_UT_WORK_ORDER_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.60.38",
+      "libs": {
+        "sap.m": {},
+        "sap.f": {},
+        "sap.ui.core": {},
+        "sap.uxap": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "config": {
+      "fullWidth": true
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "bwwb.fiori.zzmobility.i18n.i18n",
+          "bundleUrl": "i18n/i18n.properties",
+          "supportedLocales": ["en"],
+          "fallbackLocale": "en"
+        }
+      },
+      "main": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline",
+          "useBatch": true,
+          "json": false
+        }
+      },
+      "config": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/config.json",
+        "preload": true
+      },
+      "helper": {
+        "type": "sap.ui.model.json.JSONModel"
+      },
+      "download": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {
+          "defaultBindingMode": "TwoWay"
+        }
+      },
+      "activity": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {
+          "defaultBindingMode": "TwoWay"
+        }
+      },
+      "offline": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {
+          "defaultBindingMode": "TwoWay"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "bwwb.fiori.zzmobility.view",
+        "controlAggregation": "pages",
+        "controlId": "flexibleColumnLayout",
+        "clearControlAggregation": false,
+        "bypassed": {
+          "target": "notFound"
+        }
+      },
+      "routes": [
+        {
+          "name": "master",
+          "pattern": ":layout:",
+          "target": ["master", "detail"]
+        },
+        {
+          "name": "detail",
+          "pattern": "detail/{orderType}/{orderId}/{layout}",
+          "target": ["master", "detail"]
+        },
+        {
+          "name": "map",
+          "pattern": "map/{orderType}/{orderId}/{layout}",
+          "target": ["master", "map"]
+        },
+        {
+          "name": "complete",
+          "pattern": "complete/{orderType}/{orderId}/{layout}",
+          "target": ["master", "final"]
+        },
+        {
+          "name": "delete",
+          "pattern": "delete/{orderType}/{orderId}/{layout}",
+          "target": ["master", "final"]
+        }
+      ],
+      "targets": {
+        "master": {
+          "viewName": "Master",
+          "controlAggregation": "beginColumnPages"
+        },
+        "container": {
+          "viewName": "Container",
+          "controlAggregation": "midColumnPages"
+        },
+        "detail": {
+          "parent": "container",
+          "controlId": "detailRoot",
+          "viewName": "Detail",
+          "controlAggregation": "content",
+          "clearControlAggregation": true,
+          "transition": "flip"
+        },
+        "map": {
+          "parent": "container",
+          "controlId": "detailRoot",
+          "viewName": "Map",
+          "controlAggregation": "content",
+          "clearControlAggregation": true,
+          "transition": "flip"
+        },
+        "final": {
+          "parent": "container",
+          "controlId": "detailRoot",
+          "viewName": "Final",
+          "controlAggregation": "content",
+          "clearControlAggregation": true,
+          "transition": "flip"
+        },
+        "notFound": {
+          "viewName": "NotFound",
+          "controlAggregation": "beginColumnPages"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "bwwb.fiori.zzmobility.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "flexibleColumnLayout"
+    }
+  }
+}

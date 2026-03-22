@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: bwwb.fiori.zzmobility
+type: application
+resources:
+  configuration:
+    propertiesFileSourceEncoding: "UTF-8"
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertError: true # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+          version: 1.71.69
+          # url: https://web1.bwwb.org/sap/bc/ui5_ui5/sap/zzmobility # Enabling this resulting in CORS
+          # version: 1.60.38
+          directLoad: true
+        backend:
+          - path: /sap
+            # url: https://web1.bwwb.org/
+            url: http://bhmsgwqp-01.bwwb.pri:8001/
+            client: "210"
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        component: bwwb.fiori.zzmobility
+        ui5Theme: sap_belize_plus
+builder:
+  # customTasks:
+  #   - name: ui5-task-pwa-enabler
+  #     afterTask: generateVersionInfo
+  #     configuration:
+  #       serviceWorker:
+  #         strategy: Advanced-Caching
+  #         offlinePage: offline.html
+  #         preCache:
+  #           - "control/*"
+  #           - "controller/*"
+  #           - "css/*"
+  #           - "fragment/*"
+  #           - "i18n/*"
+  #           - "icons/*"
+  #           - "img/*"
+  #           - "js/*"
+  #           - "lib/*"
+  #           - "model/*"
+  #           - "view/*"
+  #           - "*.html"
+  #           - "*.js"
+  #           - "*.json"
+  #         networkFirst:
+  #           - /\/sap\/opu\/odata\/.*/
+  #         avoidCaching:
+  #           - /\/sap\/opu\/odata\/.*/
+  #       manifest:
+  #         short_name: Mobility
+  #         name: Mobility
+  #         description: SAP Fiori application to manage workorders
+  #         icons:
+  #           - src: icons/web-app-manifest-192x192.png
+  #             type: image/png
+  #             sizes: 192x192
+  #           - src: icons/web-app-manifest-512x512.png
+  #             type: image/png
+  #             sizes: 512x512
+  #         start_url: /index.html
+  #         scope: /
+  #         background_color: "#ffffff"
+  #         theme_color: "#00205c"
+  #         display: standalone
+  resources:
+    excludes:
+      - "/localService/**"
+      - "/test/**"

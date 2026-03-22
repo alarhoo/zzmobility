@@ -1,0 +1,438 @@
+:root {
+  --sapUiBrandPrimary: #00205c;
+  --sapUiBrandSecondary: #002d58;
+  --dc01-color: #7b1fa2;
+  --rc01-color: #ff9800;
+  --other-color: #558b2f;
+
+  --sapUiBrandOfflinePrimary: #1d222e;
+  /* --sapUiBrandOfflinePrimary: #191c24; */
+  --sapUiBrandOfflineSecondary: #353e51;
+  --offline-color: #570058;
+}
+
+/* custom brand color from https://bwwb.org/ */
+/* Color Pallete https://colorkit.co/palette/00205c-16366c-2e4b7d-45608d-5e759d-778bad-91a2be-abb8ce-c7cfde-e2e7ef/ */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.sapUiSizeCompact .sapUxAPObjectPageLayout-Std-Desktop .sapUxAPBlockContainer,
+.sapUiSizeCompact .sapUxAPObjectPageLayout-Std-Tablet .sapUxAPBlockContainer {
+  padding: 0 !important;
+}
+
+.hide,
+#__xmlview2--Section2 .sapUiFormTitle.sapUiFormTitleH5,
+.sapUxAPObjectPageSubSectionHeader {
+  display: none;
+}
+
+/* custom theme */
+.sapMIBar.sapMHeader-CTX,
+.sapMIBar.sapMHeader-CTX,
+.sapMIBar.sapMHeader-CTX,
+html.sap-desktop .sapMIBar.sapMFooter-CTX,
+html.sap-desktop .sapMIBar.sapMFooter-CTX,
+html.sap-desktop .sapMIBar.sapMFooter-CTX,
+html.sap-desktop .sapMIBar.sapMFooter-CTX,
+.sapMIBar.sapMFooter-CTX,
+.sapMIBar.sapMFooter-CTX,
+.sapMIBar.sapMFooter-CTX,
+.sapMIBar.sapMFooter-CTX {
+  background-color: var(--sapUiBrandPrimary) !important;
+  transition: background-color 1.5s ease-in-out;
+}
+
+.sapUxAPObjectPageLayout .sapUxAPObjectPageNavigation,
+.sapUxAPAnchorBar.sapMTB,
+.sapUxAPAnchorBar.sapMTB,
+.sapFDynamicPageHeader.sapFDynamicPageHeaderSolid,
+.sapFDynamicPageTitle.sapFDynamicPageTitleSolid {
+  background-color: var(--sapUiBrandSecondary) !important;
+  transition: background-color 1.5s ease-in-out;
+}
+
+.sapUiSizeCompact .sapMIBar-CTX.sapMPageHeader .sapMLabel,
+.sapMDialog>header.sapMDialogTitle .sapMTitle,
+.sapMDialog>header .sapMDialogTitleGroup .sapMTitle,
+.sapMIBar-CTX .sapMTitle,
+.sapFDynamicPageTitleMainHeading .sapMTitle,
+.sapContrastPlus.sapMObjStatusNone .sapMObjStatusText,
+.sapContrastPlus .sapMObjStatusNone .sapMObjStatusText {
+  color: #e7e7e7 !important;
+  text-shadow: none;
+}
+
+.sapFDynamicPageTitleMainHeadingSnappedExpandContent .sapMText,
+.sapContrastPlus.sapMObjStatus>.sapMObjStatusTitle,
+.sapContrastPlus .sapMObjStatus>.sapMObjStatusTitle {
+  color: #cacaca !important;
+  text-shadow: none;
+}
+
+.sapMBarChild.sapMDialogIcon.sapUiIcon {
+  text-shadow: none;
+}
+
+.sapContrastPlus.sapMObjStatusSuccess .sapMObjStatusIcon,
+.sapContrastPlus .sapMObjStatusSuccess .sapMObjStatusIcon,
+.sapContrastPlus.sapMObjStatusSuccess .sapMObjStatusText,
+.sapContrastPlus .sapMObjStatusSuccess .sapMObjStatusText {
+  color: #abe2ab;
+}
+
+.sapContrastPlus.sapMObjStatusError .sapMObjStatusIcon,
+.sapContrastPlus .sapMObjStatusError .sapMObjStatusIcon,
+.sapContrastPlus.sapMObjStatusError .sapMObjStatusText,
+.sapContrastPlus .sapMObjStatusError .sapMObjStatusText {
+  color: #ff8888
+}
+
+.sapUiSizeCompact .sapMBtnInner.sapMBtnText,
+.sapMBtnBase.sapMBtn.sapMDialogBeginButton.sapMBarChild {
+  color: #e7e7e7 !important;
+}
+
+.sapUiRespGridHSpace1>.sapUiRespGridSpanM12 {
+  margin-top: 1rem !important;
+}
+
+.sapMIBar-CTX .sapMBtn:hover>.sapMBtnHoverable:not(.sapMBtnActive) {
+  background-color: rgba(179, 179, 179, 0.5);
+  color: #e2e2e2;
+}
+
+.deletedOrder .sapUxAPObjectPageLayout .sapUxAPObjectPageNavigation,
+.deletedOrder .sapUxAPAnchorBar.sapMTB,
+.deletedOrder .sapFDynamicPageHeader.sapFDynamicPageHeaderSolid {
+  background-color: #6b0000 !important;
+  transition: background-color 1.5s ease-in-out;
+}
+
+.deletedOrder .sapUxAPAnchorBar.sapMTB,
+.deletedOrder .sapFDynamicPageTitle.sapFDynamicPageTitleSolid {
+  background-color: #5b0000 !important;
+  transition: background-color 1.5s ease-in-out;
+}
+
+.WorkOrderList .sapMObjLAttrRow .sapMObjStatus {
+  margin-bottom: 0 !important;
+}
+
+.WorkOrderList .sapMObjLItem .sapMObjLAttrDiv {
+  padding-top: 5px;
+}
+
+.WorkOrderList .sapMObjLStatusDiv {
+  padding-top: 2px;
+}
+
+.sapMObjLIconDiv {
+  height: 2rem !important;
+  position: relative;
+  top: -8px;
+}
+
+.inProgress {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+}
+
+.inProgress .sapMObjStatusIcon {
+  position: relative;
+  top: 3px;
+}
+
+.inProgress .sapMImg {
+  mix-blend-mode: multiply;
+  width: 26px;
+  height: 26px;
+}
+
+.sapMObjLTopRow {
+  padding-top: 7px;
+}
+
+.loadingIcon {
+  display: inline-block;
+  animation: rotateIcon 2s linear infinite;
+  /* Rotate every 2 seconds */
+}
+
+/* custom theme - offline */
+body.offline .sapMIBar.sapMHeader-CTX,
+body.offline .sapMIBar.sapMHeader-CTX,
+body.offline .sapMIBar.sapMHeader-CTX,
+html.sap-desktop body.offline .sapMIBar.sapMFooter-CTX,
+html.sap-desktop body.offline .sapMIBar.sapMFooter-CTX,
+html.sap-desktop body.offline .sapMIBar.sapMFooter-CTX,
+html.sap-desktop body.offline .sapMIBar.sapMFooter-CTX {
+  background-color: var(--sapUiBrandOfflinePrimary) !important;
+  transition: background-color 1.5s ease-in-out;
+}
+
+body.offline .sapUxAPObjectPageLayout .sapUxAPObjectPageNavigation,
+body.offline .sapUxAPAnchorBar.sapMTB,
+body.offline .sapUxAPAnchorBar.sapMTB,
+body.offline .sapFDynamicPageHeader.sapFDynamicPageHeaderSolid,
+body.offline .sapFDynamicPageTitle.sapFDynamicPageTitleSolid {
+  background-color: var(--sapUiBrandOfflineSecondary) !important;
+  transition: background-color 1.5s ease-in-out;
+}
+
+@keyframes rotateIcon {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.data-loading .sapFDynamicPageTitle,
+.data-loading .sapFDynamicPageHeader {
+  background: linear-gradient(90deg,
+      var(--sapUiBrandPrimary) 25%,
+      var(--sapUiBrandSecondary) 50%,
+      var(--sapUiBrandPrimary) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  color: transparent;
+  /* Hides the text during loading */
+}
+
+.data-loading .sapMFlexBoxFit.sapMFlexBox.sapMFlexBoxAlignContentStretch,
+.data-loading .sapMListItems.sapMListUl.sapMListModeSingleSelectMaster,
+.data-loading .sapMList.sapMListBGSolid.sapFDynamicPageAlignContent,
+.data-loading .sapUxAPObjectPageSectionContainer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  color: transparent;
+  /* Hides the text during loading */
+}
+
+.data-loading .skeleton-row {
+  margin: 8px 0;
+}
+
+.width-50 {
+  width: 50%;
+}
+
+span.sapMBtnInner.sapMBtnReject {
+  background-color: #821818;
+  border-color: #821818;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.sapUiVlt.sapuiVlt {
+  width: 100%;
+}
+
+.sapContrastPlus :not(.sapMBtnDisabled) .sapMBtnTransparent>.sapMBtnIcon,
+.sapContrastPlus :not(.sapMBtnDisabled) .sapMBtnGhost>.sapMBtnIcon {
+  color: #cae4fb;
+}
+
+.sapContrastPlus .sapUxAPAnchorBar .sapUxAPAnchorBarButton.sapMBtn:hover>.sapMBtnHoverable .sapMBtnIcon,
+.sapContrastPlus .sapUxAPAnchorBar .sapUxAPAnchorBarButton.sapMBtn:hover>.sapMBtnHoverable .sapMBtnContent,
+.sapContrastPlus .sapUxAPAnchorBar .sapUxAPAnchorBarButton .sapMBtnInner.sapMBtnTransparent.sapMBtnHoverable:hover .sapMBtnContent,
+.sapContrastPlus .sapUxAPAnchorBar .sapUxAPAnchorBarButton.sapUxAPAnchorBarButtonSelected .sapMBtnIcon,
+.sapContrastPlus .sapUxAPAnchorBar .sapUxAPAnchorBarButton.sapUxAPAnchorBarButtonSelected .sapMBtnContent {
+  color: #ffffff;
+}
+
+.sapContrastPlus.sapUxAPAnchorBar .sapUxAPAnchorBarButton .sapMBtnContent,
+.sapContrastPlus .sapUxAPAnchorBar .sapUxAPAnchorBarButton .sapMBtnContent {
+  color: #e4e4e4;
+}
+
+.sapContrastPlus.sapMBtnIcon,
+.sapContrastPlus .sapMBtnIcon {
+  color: #cae4fb
+}
+
+.sapUxAPObjectPageLayout .sapUxAPObjectPageNavigation.sapUxAPObjectPageNavigationTranslucent .sapUxAPAnchorBar.sapMTB.sapUxAPAnchorBarTranslucent {
+  background: transparent
+}
+
+.sapUxAPObjectPageLayout .sapUxAPObjectPageNavigation.sapUxAPObjectPageLayoutTitleClickEnabled.sapUxAPObjectPageLayoutTitleForceHovered .sapFDynamicPageToggleHeaderIndicator .sapMBtnInner.sapMBtnHoverable {
+  background-color: #495e70
+}
+
+.sapUxAPObjectPageLayout .sapFDynamicPageToggleHeaderIndicator.sapMBtn>.sapMBtnInner {
+  border: none;
+  background-color: #4f667a
+}
+
+.sapUxAPObjectPageLayout .sapFDynamicPageToggleHeaderIndicator.sapMBtn:hover>.sapMBtnInner.sapMBtnHoverable {
+  background-color: #495e70
+}
+
+.sapUxAPObjectPageLayout .sapFDynamicPageToggleHeaderIndicator.sapMBtn:focus>.sapMBtnInner.sapMFocusable.sapMBtnActive {
+  background: #91c8f6;
+  color: #91c8f6
+}
+
+.sapContrastPlus.sapFDynamicPageHeaderPinButton .sapMBtnInner:not(.sapMToggleBtnPressed),
+.sapContrastPlus .sapFDynamicPageHeaderPinButton .sapMBtnInner:not(.sapMToggleBtnPressed) {
+  background-color: #4f667a
+}
+
+.sapContrastPlus.sapFDynamicPageHeaderPinButton:hover>.sapMBtnInner,
+.sapContrastPlus .sapFDynamicPageHeaderPinButton:hover>.sapMBtnInner {
+  background-color: #495e70
+}
+
+.sapContrastPlus.sapFDynamicPageHeaderPinButton:active>.sapMBtnInner,
+.sapContrastPlus .sapFDynamicPageHeaderPinButton:active>.sapMBtnInner {
+  background-color: #91c8f6
+}
+
+.sapContrastPlus span.sapMBtnInner.sapMBtnReject {
+  background-image: none;
+  background-color: #435667;
+  border-color: #ff8888;
+  color: #ff8888
+}
+
+.sapContrastPlus span.sapMBtnInner.sapMBtnReject .sapUiIcon {
+  color: #ff8888
+}
+
+.sapContrastPlus :not(.sapMBtnDisabled):not(.sapMSBActive)>span.sapMBtnInner.sapMBtnReject:not(.sapMBtnActive):not(.sapMToggleBtnPressed)>.sapMBtnIcon {
+  color: #ff8888
+}
+
+.sapContrastPlus.sapMBtn:hover>.sapMBtnHoverable.sapMBtnReject:not(.sapMBtnActive),
+.sapContrastPlus .sapMBtn:hover>.sapMBtnHoverable.sapMBtnReject:not(.sapMBtnActive) {
+  background-color: #4f667a;
+  border-color: #ff8888
+}
+
+.sapContrastPlus :not(.sapMBtnDisabled)>span.sapMBtnInner.sapMBtnReject.sapMBtnActive {
+  background-color: #ff8888;
+  border-color: #ff8888;
+  text-shadow: none
+}
+
+.sapContrastPlus span.sapMBtnInner.sapMBtnEmphasized {
+  background-image: none;
+  background-color: #5496cd;
+  border-color: #418ac7;
+  color: #ffffff;
+  text-shadow: 0 0 0.125rem #000000
+}
+
+.sapContrastPlus span.sapMBtnInner.sapMBtnAccept {
+  background-image: none;
+  background-color: #435667;
+  border-color: #abe2ab;
+  color: #abe2ab
+}
+
+.sapContrastPlus span.sapMBtnInner.sapMBtnAccept .sapUiIcon {
+  color: #abe2ab
+}
+
+.sapContrastPlus :not(.sapMBtnDisabled):not(.sapMSBActive)>span.sapMBtnInner.sapMBtnAccept:not(.sapMBtnActive):not(.sapMToggleBtnPressed)>.sapMBtnIcon {
+  color: #abe2ab
+}
+
+.sapContrastPlus.sapMBtn:hover>.sapMBtnHoverable.sapMBtnAccept:not(.sapMBtnActive),
+.sapContrastPlus .sapMBtn:hover>.sapMBtnHoverable.sapMBtnAccept:not(.sapMBtnActive) {
+  background-color: #4f667a;
+  border-color: #abe2ab
+}
+
+.sapContrastPlus :not(.sapMBtnDisabled)>span.sapMBtnInner.sapMBtnAccept.sapMBtnActive {
+  background-color: #abe2ab;
+  border-color: #abe2ab;
+  text-shadow: none
+}
+
+.sapContrastPlus.sapFDynamicPageHeader.sapFDynamicPageHeaderWithContent,
+.sapContrastPlus .sapFDynamicPageHeader.sapFDynamicPageHeaderWithContent,
+.sapUxAPObjectPageLayoutTitleClickEnabled>.sapUxAPObjectPageHeaderStickied>.sapFDynamicPageTitle {
+  box-shadow: 0 0.125rem 0 0 #3f5161, inset 0 -0.125rem 0 0 #4f667a
+}
+
+.sapUiSizeCompact .sapUxAPBlockContainerTablet,
+.sapUiSizeCompact .sapUxAPBlockContainerPhone {
+  padding-bottom: 0;
+  padding-top: 0;
+}
+
+.sapContrastPlus.sapMMenuBtn.sapMMenuBtnRegular .sapMBtnInner::after,
+.sapContrastPlus .sapMMenuBtn.sapMMenuBtnRegular .sapMBtnInner::after {
+  color: #cae4fb
+}
+
+.sapContrastPlus.sapMMenuBtn.sapMMenuBtnSplit .sapMSBActive:not(.sapMBtnDisabled)>.sapMBtnInner,
+.sapContrastPlus .sapMMenuBtn.sapMMenuBtnSplit .sapMSBActive:not(.sapMBtnDisabled)>.sapMBtnInner {
+  background-image: none;
+  text-shadow: none;
+  background-color: #91c8f6;
+  border-color: #91c8f6
+}
+
+.sapContrastPlus.sapMMenuBtn.sapMMenuBtnRegular .sapMBtnInner.sapMBtnEmphasized::after,
+.sapContrastPlus .sapMMenuBtn.sapMMenuBtnRegular .sapMBtnInner.sapMBtnEmphasized::after {
+  color: #ffffff;
+  text-shadow: #000000
+}
+
+.sapContrastPlus.sapMSubHeader-CTX .sapMBtnInner,
+.sapContrastPlus .sapMSubHeader-CTX .sapMBtnInner {
+  background: transparent
+}
+
+.sapContrastPlus.sapMBar-CTX :not(.sapMBtnDisabled)>.sapMBtnInner.sapMBtnActive,
+.sapContrastPlus .sapMBar-CTX :not(.sapMBtnDisabled)>.sapMBtnInner.sapMBtnActive {
+  background-color: #91c8f6
+}
+
+.sapContrastPlus.sapMBar-CTX :not(.sapMBtnDisabled)>.sapMBtnInner.sapMBtnTransparent.sapMBtnHoverable.sapMBtnActive,
+.sapContrastPlus .sapMBar-CTX :not(.sapMBtnDisabled)>.sapMBtnInner.sapMBtnTransparent.sapMBtnHoverable.sapMBtnActive {
+  background-color: #91c8f6
+}
+
+.sapContrastPlus.sapMBar-CTX :not(.sapMBtnDisabled)>.sapMBtnInner.sapMBtnGhost.sapMBtnHoverable.sapMBtnActive,
+.sapContrastPlus .sapMBar-CTX :not(.sapMBtnDisabled)>.sapMBtnInner.sapMBtnGhost.sapMBtnHoverable.sapMBtnActive {
+  background-color: #91c8f6
+}
+
+.sapContrastPlus.sapMIBar-CTX .sapMBtn:hover>.sapMBtnTransparent.sapMBtnHoverable,
+.sapContrastPlus .sapMIBar-CTX .sapMBtn:hover>.sapMBtnTransparent.sapMBtnHoverable {
+  background-color: rgba(99, 127, 153, 0.5);
+  border-color: rgba(99, 127, 153, 0.5)
+}
+
+.sapContrastPlus.sapMIBar-CTX .sapMBtn:hover>.sapMBtnGhost.sapMBtnHoverable:not(.sapMBtnActive):not(.sapMToggleBtnPressed),
+.sapContrastPlus .sapMIBar-CTX .sapMBtn:hover>.sapMBtnGhost.sapMBtnHoverable:not(.sapMBtnActive):not(.sapMToggleBtnPressed) {
+  background-color: rgba(202, 228, 251, 0.2);
+  border-color: rgba(202, 228, 251, 0.5)
+}
+
+.sapContrastPlus.sapMIBar-CTX .sapMBtn:hover>.sapMBtnHoverable:not(.sapMBtnActive),
+.sapContrastPlus .sapMIBar-CTX .sapMBtn:hover>.sapMBtnHoverable:not(.sapMBtnActive) {
+  background-color: rgba(99, 127, 153, 0.5);
+  color: #cae4fb
+}

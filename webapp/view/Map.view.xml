@@ -1,0 +1,13 @@
+<mvc:View
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:gmap="bwwb.fiori.zzmobility.control"
+  displayBlock="true"
+  height="100%"
+  busyIndicatorDelay="0"
+  controllerName="bwwb.fiori.zzmobility.controller.Map">
+  <gmap:GoogleMap
+    addresses="{download>/AddressListSet}"
+    selectedOrder="{helper>/orderId}"
+    selectedOrderType="{helper>/orderType}" />
+</mvc:View>

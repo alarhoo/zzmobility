@@ -1,0 +1,32 @@
+<c:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core">
+	<Dialog
+		class="truckDialog"
+		title="{i18n>SelectTruck}"
+		icon="sap-icon://information">
+		<content>
+			<FlexBox
+				direction="Column"
+				class="sapUiSmallMargin">
+				<Label text="{i18n>TruckNumber}" />
+				<ComboBox
+					id="idTruckSetComboBox"
+					items="{
+						path: 'download>/TruckSet',
+						length: 1000
+					}"
+					width="100%">
+					<c:Item
+						key="{download>WorkCenter}"
+						text="{download>WrkCntr_Desc}" />
+				</ComboBox>
+			</FlexBox>
+		</content>
+		<beginButton>
+			<Button
+				text="{i18n>OK}"
+				press="confirmTruckSelection" />
+		</beginButton>
+	</Dialog>
+</c:FragmentDefinition>

@@ -1,0 +1,17 @@
+<mvc:View
+  displayBlock="true"
+  height="100%"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:mvc="sap.ui.core.mvc"
+  controllerName="bwwb.fiori.zzmobility.controller.App">
+  <App>
+    <pages>
+      <f:FlexibleColumnLayout
+        id="flexibleColumnLayout"
+        backgroundDesign="Solid"
+        stateChange=".onStateChanged"
+        layout="{/layout}" />
+    </pages>
+  </App>
+</mvc:View>

@@ -1,0 +1,14 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<ViewSettingsDialog confirm="handleGroupDialogConfirm">
+		<groupItems>
+			<ViewSettingsItem
+				text="Order Type"
+				key="{i18n>OrderType}" />
+			<ViewSettingsItem
+				text="{i18n>Priority}"
+				key="Priority" />
+		</groupItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,47 @@
+<c:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+	xmlns:l="sap.ui.layout">
+	<Popover
+		title="{i18n>Popover.ErrorList}"
+		placement="Top">
+		<content>
+			<l:VerticalLayout
+				class="sapUiContentPadding"
+				width="80%">
+				<l:content>
+					<Table items="{detail>/ErrorListQueue}">
+						<columns>
+							<Column>
+								<Text text="{i18n>OrderID}" />
+							</Column>
+							<Column>
+								<Text text="{i18n>OrderType}" />
+							</Column>
+							<Column>
+								<Text text="{i18n>Action}" />
+							</Column>
+							<Column>
+								<Text text="{i18n>RetryCount}" />
+							</Column>
+							<Column>
+								<Text text="{i18n>ErrorMessage}" />
+							</Column>
+						</columns>
+						<items>
+							<ColumnListItem vAlign="Middle">
+								<cells>
+									<Text text="{detail>OrderID}" />
+									<Text text="{detail>OrderType}" />
+									<Text text="{detail>Action}" />
+									<Text text="{detail>RetryCount}" />
+									<Text text="{detail>ErrorMessage}" />
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</l:content>
+			</l:VerticalLayout>
+		</content>
+	</Popover>
+</c:FragmentDefinition>

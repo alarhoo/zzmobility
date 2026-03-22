@@ -1,0 +1,17 @@
+<c:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:c="sap.ui.core"
+  xmlns:l="sap.ui.layout">
+  <l:VerticalLayout width="100%">
+    <l:content>
+      <List items="{download>ZMobCommentsCollection}">
+        <FeedListItem
+          sender="{download>Author}"
+          icon="{download>AuthorPicUrl}"
+          timestamp="{download>Date}"
+          text="{download>Text}"
+          convertLinksToAnchorTags="All" />
+      </List>
+    </l:content>
+  </l:VerticalLayout>
+</c:FragmentDefinition>

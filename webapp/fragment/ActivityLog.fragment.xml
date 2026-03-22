@@ -1,0 +1,12 @@
+<c:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core">
+	<MessagePopover items="{activity>/ActivityLog}">
+		<items>
+			<MessageItem
+				title="{activity>title}"
+				description="{activity>description}"
+				type="{activity>type}" />
+		</items>
+	</MessagePopover>
+</c:FragmentDefinition>

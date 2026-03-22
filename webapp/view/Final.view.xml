@@ -1,0 +1,13 @@
+<mvc:View
+  controllerName="bwwb.fiori.zzmobility.controller.Final"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true"
+  height="100%"
+  busyIndicatorDelay="0">
+  <MessagePage
+    showHeader="false"
+    text="{page>/Text}"
+    icon="{page>/Icon}"
+    description="Please select another order to continue" />
+</mvc:View>

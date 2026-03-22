@@ -1,0 +1,27 @@
+<c:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core">
+	<Dialog
+		title="{i18n>Fragment.OrderUpdateTitle}"
+		icon="sap-icon://information"
+		contentWidth="60%">
+		<content>
+			<List items="{download>/OrderUpdates}">
+				<items>
+					<StandardListItem
+						title="{download>OrderType}/{download>Orderid}"
+						info="{download>Status}"
+						infoState="{
+							path: 'download>Status',
+							formatter: '.formatter.getOrderStatus'
+						}" />
+				</items>
+			</List>
+		</content>
+		<beginButton>
+			<Button
+				text="{i18n>Close}"
+				press="handleCloseUpdatesDialog" />
+		</beginButton>
+	</Dialog>
+</c:FragmentDefinition>

@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZUTE_ERP_UT_WORK_ORDER_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="OrderList" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Orderid"/>
+                    <PropertyRef Name="OrderType"/>
+                </Key>
+                <Property Name="Orderid" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Order"/>
+                <Property Name="OrderType" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Order Type"/>
+                <Property Name="Pmacttype" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="MaintActivType" sap:creatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Systcond" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="SystemCondition" sap:creatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FunctLoc" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Functional loc." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FunclocDisp" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Functional Loc." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FunclocDesc" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FunclocCreate" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Functional Loc." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Equipment" Type="Edm.String" Nullable="false" MaxLength="18" sap:label="Equipment" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EquipmentDesc" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EquipmentCreate" Type="Edm.String" Nullable="false" MaxLength="18" sap:label="Equipment" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Serialno" Type="Edm.String" Nullable="false" MaxLength="18" sap:label="Serial Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MaterialDesc" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Material Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Material" Type="Edm.String" Nullable="false" MaxLength="18" sap:label="Material" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Priority" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Priority" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SysStatus" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="System Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UserSt" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="User status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UserStatus" Type="Edm.String" Nullable="false" MaxLength="132" sap:label="User Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ShortText" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name1" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PostCode1" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Postal Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="City1" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="City" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Street" Type="Edm.String" Nullable="false" MaxLength="60" sap:label="Street" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EquipmentDisplay" Type="Edm.String" Nullable="false" MaxLength="18" sap:label="Equipment" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FunclocDisplay" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Functional Loc." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OrderSortno" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Free Sorting" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActvtyDesc" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Description of maintenance activity type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HouseNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="House Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Building" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Building (Number or Code)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Country" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Country Key" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="State" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Region (State, Province, County)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Premise" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Premise" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Supplement" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="House number supplement" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MRU" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="MR Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DispatchID" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Dispatch ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="OrderAtchmtSet" Relationship="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderListOrderAtchmt" FromRole="FromRole_OrderListOrderAtchmt" ToRole="ToRole_OrderListOrderAtchmt"/>
+                <NavigationProperty Name="WoOperationSet" Relationship="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderListWoOperation" FromRole="FromRole_OrderListWoOperation" ToRole="ToRole_OrderListWoOperation"/>
+                <NavigationProperty Name="Floc_LtextSet" Relationship="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderListFloc_Ltest" FromRole="FromRole_OrderListFloc_Ltest" ToRole="ToRole_OrderListFloc_Ltest"/>
+                <NavigationProperty Name="ServiceOrderSet" Relationship="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderListServiceOrder" FromRole="FromRole_OrderListServiceOrder" ToRole="ToRole_OrderListServiceOrder"/>
+            </EntityType>
+            <EntityType Name="OrderAtchmt" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Orderid"/>
+                    <PropertyRef Name="OrderType"/>
+                </Key>
+                <Property Name="Orderid" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="OrderType" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="Doc_Id" Type="Edm.String" Nullable="false" MaxLength="42"/>
+                <Property Name="File_Name" Type="Edm.String" MaxLength="100"/>
+                <Property Name="Mime_Type" Type="Edm.String" MaxLength="100"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="64"/>
+            </EntityType>
+            <EntityType Name="WoOperation" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Orderid"/>
+                </Key>
+                <Property Name="Orderid" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Order" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="OrderType" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Order Type" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Activity" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Activity" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Description" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Opr. short text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Acttype" Type="Edm.String" Nullable="false" MaxLength="6" sap:label="Activity Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="WorkCenter" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="Work Center" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Systcond" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="SystemCondition" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PersNo" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="Personnel no." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StartCons" Type="Edm.DateTime" Precision="8" sap:label="Start constr." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Strttimcon" Type="Edm.Time" Precision="0" sap:label="StartTimeConstr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FinalConfirmation" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Final Confirmation" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ExStrtDate" Type="Edm.DateTime" Precision="8" sap:label="Confirmed date for start of execution" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ExStrtTime" Type="Edm.Time" Precision="0" sap:label="Confirmed time for 'Execution start'" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ExEndDate" Type="Edm.DateTime" Precision="8" sap:label="Confirmed date for execution finish" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ExEndTime" Type="Edm.Time" Precision="0" sap:label="Confirmed time for 'Execution finish'" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FinConstr" Type="Edm.DateTime" Precision="8" sap:label="Finish constr." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Fintimcons" Type="Edm.Time" Precision="0" sap:label="Fin.time constr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Complete" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="No Remain. Work" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="WorkActual" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Actual work" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EarlSchedStartDate" Type="Edm.DateTime" Precision="8" sap:label="Earl.start date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EarlSchedStartTime" Type="Edm.Time" Precision="0" sap:label="Earl.start time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EarlSchedFinDate" Type="Edm.DateTime" Precision="8" sap:label="EarliestEndDate" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EarlSchedFinTime" Type="Edm.Time" Precision="0" sap:label="Earliest finish" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LateSchedStartDate" Type="Edm.DateTime" Precision="8" sap:label="Latest start" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LateSchedStartTime" Type="Edm.Time" Precision="0" sap:label="Lat. start time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LateSchedFinDate" Type="Edm.DateTime" Precision="8" sap:label="Lat.finish date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LateSchedFinTime" Type="Edm.Time" Precision="0" sap:label="Latest fin.time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActStartDate" Type="Edm.DateTime" Precision="8" sap:label="Actual start" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActStartTime" Type="Edm.Time" Precision="0" sap:label="Act. start time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActEndDate" Type="Edm.DateTime" Precision="8" sap:label="Act.finish date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActEndTime" Type="Edm.Time" Precision="0" sap:label="Actual finish" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FcstFinDate" Type="Edm.DateTime" Precision="8" sap:label="Forecast finish" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FcstFinTime" Type="Edm.Time" Precision="0" sap:label="Forecast finish" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SystemStatusText" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="System Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Changeable" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Indicator" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="StatusProfile" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="Status Profile" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PartnerNumber" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Business Partner Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PartnerName" Type="Edm.String" Nullable="false" MaxLength="35" sap:label="Business Partner Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Telephone" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Telephone" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UserStatus" Type="Edm.String" Nullable="false" MaxLength="132" sap:label="User Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="City" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="City" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PostalCode" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="City postal code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Street" Type="Edm.String" Nullable="false" MaxLength="60" sap:label="Street" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HouseNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="House Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Building" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Building (Number or Code)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Country" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Country Key" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="State" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Region (State, Province, County)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Premise" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Premise" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Supplement" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="House number supplement" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Size" Type="Edm.String" Nullable="false" MaxLength="18" sap:label="Size/dimension" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzmtrinfo" Type="Edm.String" Nullable="false" MaxLength="100" sap:label="Meter Inf" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzomtrno" Type="Edm.String" Nullable="false" MaxLength="18" sap:label="Serial Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzomatnr" Type="Edm.String" Nullable="false" MaxLength="18" sap:label="Material" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzoreadng" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="0" sap:label="Predec. Places in MR" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzoreaddat" Type="Edm.DateTime" Precision="0" sap:label="Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzoreadtime" Type="Edm.Time" Precision="0" sap:label="Time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zznmtrno" Type="Edm.String" Nullable="false" MaxLength="18" sap:label="Serial Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zznmatnr" Type="Edm.String" Nullable="false" MaxLength="18" sap:label="Material" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zznreadng" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="0" sap:label="Predec. Places in MR" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zznreaddat" Type="Edm.DateTime" Precision="0" sap:label="Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zznreadtime" Type="Edm.Time" Precision="0" sap:label="Time" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzoprtyhome" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Party at home?" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzometerreg" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Meter Registering?" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Make" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="Make" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BpemCase" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="BPEM Case" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CaseNr" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="BPEM Case Number"/>
+                <Property Name="Priority" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Priority" sap:creatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Imagestring" Type="Edm.String" Nullable="false" sap:label="ImageString" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Slug" Type="Edm.String" Nullable="false" sap:label="ImageSlug" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OldMeterRead" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="0" sap:label="Old Meter Read" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="NewMeterRead" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="0" sap:label="New Meter Read" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MRU" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="MR Unit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DunningBalance" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="2" sap:label="Dunning Balance" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="OrderLTextSet" Relationship="ZUTE_ERP_UT_WORK_ORDER_SRV.OperationLongText" FromRole="FromRole_OperationLongText" ToRole="ToRole_OperationLongText" sap:label="Order Header to Long Text"/>
+                <NavigationProperty Name="AdditionalMeterSet" Relationship="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderAdditionalMeter" FromRole="FromRole_OrderAdditionalMeter" ToRole="ToRole_OrderAdditionalMeter"/>
+            </EntityType>
+            <EntityType Name="PmactivityType" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Auart"/>
+                    <PropertyRef Name="Ilart"/>
+                    <PropertyRef Name="Ilatx"/>
+                    <PropertyRef Name="Spras"/>
+                </Key>
+                <Property Name="Auart" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Order Type" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Ilart" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="MaintActivType" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ilatx" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="MAT descriptn" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Spras" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Language" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SystCond" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Spras"/>
+                    <PropertyRef Name="Anlzu"/>
+                </Key>
+                <Property Name="Spras" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Language" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Anlzu" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="SystemCondition" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Anlzux" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="OrderLText" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Orderid"/>
+                </Key>
+                <Property Name="Orderid" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Order" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ObjType" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Object Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ObjKey" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="Item Key: Defect; Cause, Task..." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="LineNumber" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Line number within table" sap:creatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Format" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Tag column" sap:creatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Text" Type="Edm.String" Nullable="false" MaxLength="132" sap:label="Text Line" sap:creatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Floc_Ltext" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Orderid"/>
+                    <PropertyRef Name="OrderType"/>
+                    <PropertyRef Name="Funct_loc"/>
+                </Key>
+                <Property Name="Orderid" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Order"/>
+                <Property Name="OrderType" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Order Type"/>
+                <Property Name="Funct_loc" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Functiona Location"/>
+                <Property Name="Format" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Tag column" sap:creatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ltext" Type="Edm.String" MaxLength="132" sap:label="Long Text"/>
+            </EntityType>
+            <EntityType Name="UStatus" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="OrderType"/>
+                </Key>
+                <Property Name="OrderType" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Order Type"/>
+                <Property Name="Stsma" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="Status Profile"/>
+                <Property Name="Estat" Type="Edm.String" Nullable="false" MaxLength="5" sap:label="User Status"/>
+                <Property Name="Txt04" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Ind Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Txt30" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Object status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="ServiceOrder" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Orderid"/>
+                    <PropertyRef Name="OrderType"/>
+                </Key>
+                <Property Name="Orderid" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Order"/>
+                <Property Name="OrderType" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Order Type"/>
+                <Property Name="LastRead" Type="Edm.DateTime" Precision="0" sap:label="Last Read Date"/>
+                <Property Name="LastReading" Type="Edm.Decimal" Precision="17" Scale="0" sap:label="Last Reading"/>
+                <Property Name="FunctLoc" Type="Edm.String" MaxLength="30" sap:label="Funct Loc"/>
+                <Property Name="StartDate" Type="Edm.DateTime" Precision="0" sap:label="start date" sap:sortable="false"/>
+                <Property Name="Ilart" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="MaintActivType" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ilatx" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="MAT descriptn" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CurrentOrderid" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Current Order" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Serialno" Type="Edm.String" Nullable="false" MaxLength="18" sap:label="Serial Number"/>
+            </EntityType>
+            <EntityType Name="MeterReading" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Auart"/>
+                    <PropertyRef Name="Ilart"/>
+                </Key>
+                <Property Name="Auart" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Order Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ilart" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="MaintActivType" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Omet" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Flag for Old/Existin" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Nmet" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Flag for New Meter" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Config" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="UserName"/>
+                </Key>
+                <Property Name="UserName" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="UserName"/>
+                <Property Name="Config_Data" Type="Edm.String" Nullable="false" sap:label="Config_Data"/>
+            </EntityType>
+            <EntityType Name="Priority" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Auart"/>
+                </Key>
+                <Property Name="Auart" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Order Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Artpr" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="PriorityType" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Priok" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Priority" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Priokx" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Priority" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Truck" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="WorkCenter"/>
+                </Key>
+                <Property Name="WorkCenter" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="Work Center" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="WrkCntr_Desc" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Work Center Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="AdditionalMeter" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Orderid"/>
+                </Key>
+                <Property Name="Orderid" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Order"/>
+                <Property Name="Serialno" Type="Edm.String" Nullable="false" MaxLength="18" sap:label="Serial Number"/>
+                <Property Name="Material" Type="Edm.String" Nullable="false" MaxLength="18" sap:label="Material"/>
+                <Property Name="Meterreadng" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="0" sap:label="Predec. Places in MR" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DevLocation" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Device Locatiion" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OldMeterRead" Type="Edm.Decimal" Nullable="false" Precision="17" Scale="0" sap:label="Old Meter Read" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="OperationLongText" sap:content-version="1">
+                <End Type="ZUTE_ERP_UT_WORK_ORDER_SRV.WoOperation" Multiplicity="1" Role="FromRole_OperationLongText"/>
+                <End Type="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderLText" Multiplicity="*" Role="ToRole_OperationLongText"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_OperationLongText">
+                        <PropertyRef Name="Orderid"/>
+                    </Principal>
+                    <Dependent Role="ToRole_OperationLongText">
+                        <PropertyRef Name="Orderid"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="OrderAdditionalMeter" sap:content-version="1">
+                <End Type="ZUTE_ERP_UT_WORK_ORDER_SRV.WoOperation" Multiplicity="1" Role="FromRole_OrderAdditionalMeter"/>
+                <End Type="ZUTE_ERP_UT_WORK_ORDER_SRV.AdditionalMeter" Multiplicity="*" Role="ToRole_OrderAdditionalMeter"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_OrderAdditionalMeter">
+                        <PropertyRef Name="Orderid"/>
+                    </Principal>
+                    <Dependent Role="ToRole_OrderAdditionalMeter">
+                        <PropertyRef Name="Orderid"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="OrderListWoOperation" sap:content-version="1">
+                <End Type="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderList" Multiplicity="1" Role="FromRole_OrderListWoOperation"/>
+                <End Type="ZUTE_ERP_UT_WORK_ORDER_SRV.WoOperation" Multiplicity="*" Role="ToRole_OrderListWoOperation"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_OrderListWoOperation">
+                        <PropertyRef Name="OrderType"/>
+                        <PropertyRef Name="Orderid"/>
+                    </Principal>
+                    <Dependent Role="ToRole_OrderListWoOperation">
+                        <PropertyRef Name="OrderType"/>
+                        <PropertyRef Name="Orderid"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="OrderListFloc_Ltest" sap:content-version="1">
+                <End Type="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderList" Multiplicity="1" Role="FromRole_OrderListFloc_Ltest"/>
+                <End Type="ZUTE_ERP_UT_WORK_ORDER_SRV.Floc_Ltext" Multiplicity="*" Role="ToRole_OrderListFloc_Ltest"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_OrderListFloc_Ltest">
+                        <PropertyRef Name="OrderType"/>
+                        <PropertyRef Name="Orderid"/>
+                    </Principal>
+                    <Dependent Role="ToRole_OrderListFloc_Ltest">
+                        <PropertyRef Name="OrderType"/>
+                        <PropertyRef Name="Orderid"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="OrderListServiceOrder" sap:content-version="1">
+                <End Type="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderList" Multiplicity="1" Role="FromRole_OrderListServiceOrder"/>
+                <End Type="ZUTE_ERP_UT_WORK_ORDER_SRV.ServiceOrder" Multiplicity="*" Role="ToRole_OrderListServiceOrder"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_OrderListServiceOrder">
+                        <PropertyRef Name="Orderid"/>
+                        <PropertyRef Name="OrderType"/>
+                    </Principal>
+                    <Dependent Role="ToRole_OrderListServiceOrder">
+                        <PropertyRef Name="Orderid"/>
+                        <PropertyRef Name="OrderType"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="OrderListOrderAtchmt" sap:content-version="1">
+                <End Type="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderList" Multiplicity="1" Role="FromRole_OrderListOrderAtchmt"/>
+                <End Type="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderAtchmt" Multiplicity="*" Role="ToRole_OrderListOrderAtchmt"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_OrderListOrderAtchmt">
+                        <PropertyRef Name="OrderType"/>
+                        <PropertyRef Name="Orderid"/>
+                    </Principal>
+                    <Dependent Role="ToRole_OrderListOrderAtchmt">
+                        <PropertyRef Name="OrderType"/>
+                        <PropertyRef Name="Orderid"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZUTE_ERP_UT_WORK_ORDER_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="OrderListSet" EntityType="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderList" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="OrderAtchmtSet" EntityType="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderAtchmt" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="WoOperationSet" EntityType="ZUTE_ERP_UT_WORK_ORDER_SRV.WoOperation" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="PmactivityTypeSet" EntityType="ZUTE_ERP_UT_WORK_ORDER_SRV.PmactivityType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="SystCondSet" EntityType="ZUTE_ERP_UT_WORK_ORDER_SRV.SystCond" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="OrderLTextSet" EntityType="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderLText" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="Floc_LtextSet" EntityType="ZUTE_ERP_UT_WORK_ORDER_SRV.Floc_Ltext" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="UStatusSet" EntityType="ZUTE_ERP_UT_WORK_ORDER_SRV.UStatus" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ServiceOrderSet" EntityType="ZUTE_ERP_UT_WORK_ORDER_SRV.ServiceOrder" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="MeterReadingSet" EntityType="ZUTE_ERP_UT_WORK_ORDER_SRV.MeterReading" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="ConfigSet" EntityType="ZUTE_ERP_UT_WORK_ORDER_SRV.Config" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="PrioritySet" EntityType="ZUTE_ERP_UT_WORK_ORDER_SRV.Priority" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="TruckSet" EntityType="ZUTE_ERP_UT_WORK_ORDER_SRV.Truck" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="AdditionalMeterSet" EntityType="ZUTE_ERP_UT_WORK_ORDER_SRV.AdditionalMeter" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <AssociationSet Name="OrderAdditionalMeterSet" Association="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderAdditionalMeter" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="WoOperationSet" Role="FromRole_OrderAdditionalMeter"/>
+                    <End EntitySet="AdditionalMeterSet" Role="ToRole_OrderAdditionalMeter"/>
+                </AssociationSet>
+                <AssociationSet Name="OperationLongTextSet" Association="ZUTE_ERP_UT_WORK_ORDER_SRV.OperationLongText" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="WoOperationSet" Role="FromRole_OperationLongText"/>
+                    <End EntitySet="OrderLTextSet" Role="ToRole_OperationLongText"/>
+                </AssociationSet>
+                <AssociationSet Name="OrderListOrderAtchmtSet" Association="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderListOrderAtchmt" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="OrderListSet" Role="FromRole_OrderListOrderAtchmt"/>
+                    <End EntitySet="OrderAtchmtSet" Role="ToRole_OrderListOrderAtchmt"/>
+                </AssociationSet>
+                <AssociationSet Name="OrderListFloc_LtestSet" Association="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderListFloc_Ltest" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="OrderListSet" Role="FromRole_OrderListFloc_Ltest"/>
+                    <End EntitySet="Floc_LtextSet" Role="ToRole_OrderListFloc_Ltest"/>
+                </AssociationSet>
+                <AssociationSet Name="OrderListWoOperationSet" Association="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderListWoOperation" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="OrderListSet" Role="FromRole_OrderListWoOperation"/>
+                    <End EntitySet="WoOperationSet" Role="ToRole_OrderListWoOperation"/>
+                </AssociationSet>
+                <AssociationSet Name="OrderListServiceOrderSet" Association="ZUTE_ERP_UT_WORK_ORDER_SRV.OrderListServiceOrder" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="OrderListSet" Role="FromRole_OrderListServiceOrder"/>
+                    <End EntitySet="ServiceOrderSet" Role="ToRole_OrderListServiceOrder"/>
+                </AssociationSet>
+            </EntityContainer>
+            <atom:link rel="self" href="https://web1.bwwb.org/sap/opu/odata/sap/ZUTE_ERP_UT_WORK_ORDER_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://web1.bwwb.org/sap/opu/odata/sap/ZUTE_ERP_UT_WORK_ORDER_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

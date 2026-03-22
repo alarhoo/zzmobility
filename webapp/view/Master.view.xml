@@ -1,0 +1,130 @@
+<mvc:View
+  controllerName="bwwb.fiori.zzmobility.controller.Master"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true"
+  height="100%">
+  <Page title="{i18n>Master.PageTitle}">
+    <customHeader>
+      <Toolbar>
+        <Button
+          icon="{= ${helper>/offline} ? 'sap-icon://disconnected' : 'sap-icon://connected'}"
+          tooltip="{= ${helper>/offline} ? '{i18n>Offline}' : '{i18n>Online}'}"
+          type="{= ${helper>/offline} ? 'Reject' : 'Accept'}" />
+        <ToolbarSpacer />
+        <Title text="{i18n>Master.PageTitle} ({= ${download>/WoOperationSet/length} })" />
+        <ToolbarSpacer />
+        <Button
+          type="Emphasized"
+          icon="sap-icon://map"
+          tooltip="{i18n>Container.SwitchToMap}"
+          visible="{= ${helper>/currentRoute} === 'detail' }"
+          press="onMapButtonPress" />
+        <Button
+          type="Emphasized"
+          icon="sap-icon://list"
+          tooltip="{i18n>Container.SwitchToDetail}"
+          visible="{= ${helper>/currentRoute} === 'map' }"
+          press="onDetailButtonPress" />
+      </Toolbar>
+    </customHeader>
+    <content>
+      <VBox fitContainer="true">
+        <List
+          id="idWorkOrderList"
+          items="{
+            path: 'download>/WoOperationSet'
+          }"
+          mode="SingleSelectMaster"
+          class="WorkOrderList sapFDynamicPageAlignContent"
+          width="auto"
+          itemPress="handleWorkOrderListSelectionChange"
+          showUnread="true">
+          <headerToolbar>
+            <Toolbar>
+              <content>
+                <SearchField
+                  placeholder="{i18n>Master.SearchText}"
+                  liveChange="handleSearchFieldLiveChange" />
+                <ToolbarSpacer />
+                <Button
+                  tooltip="{= ${page>/activeOrders} ? '{i18n>Master.ShowRemovedOrders}' : '{i18n>Master.ShowActiveOrders}'}"
+                  icon="{= ${page>/activeOrders} ? 'sap-icon://clear-filter' : 'sap-icon://filter'}"
+                  press="handleFilterButtonPressed"
+                  visible="false" />
+                <Button
+                  tooltip="{i18n>Master.ViewSortSettings}"
+                  icon="sap-icon://sort"
+                  press="handleSortButtonPressed" />
+                <Button
+                  tooltip="{i18n>Master.ViewGroupSettings}"
+                  icon="sap-icon://group-2"
+                  press="handleGroupButtonPressed" />
+              </content>
+            </Toolbar>
+          </headerToolbar>
+          <ObjectListItem
+            title="{download>Orderid}"
+            number="{download>OrderType} / {download>Acttype}"
+            type="Navigation"
+            icon="{download>ZMobListIcon}"
+            unread="true">
+            <ObjectAttribute
+              title="{i18n>Master.SequenceNumber}"
+              text="{= ${download>ZMobSequenceNumber} ? ${download>ZMobSequenceNumber} : ''}"
+              visible="{= ${download>ZMobSequenceNumber} ? true : false}" />
+            <ObjectAttribute text="{download>Description}" />
+            <ObjectAttribute text="#{download>HouseNo} {download>Street}, {download>City}, {download>State}-{download>PostalCode}" />
+            <ObjectAttribute
+              title="{i18n>Master.MRU}"
+              text="{download>MRU}"/>
+            <firstStatus>
+              <ObjectStatus
+                class="sapUiSmallMarginBottom"
+                text="{
+                  path: 'download>Priority',
+                  formatter: '.formatter.getPriorityText'
+                }"
+                icon="{
+                  path: 'download>Priority',
+                  formatter: '.formatter.getPriorityIcon'
+                }"
+                state="{
+                  path: 'download>Priority',
+                  formatter: '.formatter.getPriorityState'
+                }" />
+            </firstStatus>
+            <secondStatus>
+              <ObjectStatus
+                text="{= ${download>ZMobWorkflowState/inProgress} ? 'in progress' : (${download>ZMobWorkflowState/onHold} ? 'on hold' : '') }"
+                icon="{= ${download>ZMobWorkflowState/inProgress} ? '/sap/bc/ui5_ui5/sap/zzmobility/img/clock.gif' : (${download>ZMobWorkflowState/onHold} ? '/sap/bc/ui5_ui5/sap/zzmobility/img/pause.gif' : '') }"
+                visible="{= ${download>ZMobWorkflowState/inProgress} ? ${download>ZMobWorkflowState/inProgress} : (${download>ZMobWorkflowState/onHold} ? ${download>ZMobWorkflowState/onHold} : false) }"
+                class="inProgress" />
+            </secondStatus>
+          </ObjectListItem>
+        </List>
+      </VBox>
+    </content>
+    <footer>
+      <Toolbar>
+        <Button
+          id="refreshButton"
+          icon="{= ${view>/isRefreshing} ? 'sap-icon://pause' : 'sap-icon://refresh' }"
+          text="{= ${view>/isRefreshing} ? 'Refreshing...' : ( ${view>/isOffline} ? 'Offline' : ${view>/countdownText} ) }"
+          tooltip="{= ${view>/isOffline} ? 'Cannot refresh while offline' : (${view>/isRefreshing} ? 'Refresh in progress' : 'Manual Refresh / Next auto-refresh in: ' + ${view>/countdownText})
+           }"
+          press="handleRefreshButtonPress"
+          enabled="{= !${view>/isRefreshing} &amp;&amp; !${view>/isOffline} }"
+          visible="{view>/isFeatureEnabled}"
+          class="sapUiSmallMarginEnd" />
+        <ToolbarSpacer />
+        <Button
+          text="{i18n>Help}"
+          icon="sap-icon://sys-help"
+          type="Transparent"
+          tooltip="{i18n>Help}"
+          press="handleInfoButtonPressed" />
+      </Toolbar>
+    </footer>
+  </Page>
+</mvc:View>

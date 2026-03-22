@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<title>Mobility</title>
+
+		<!-- PWA manifest -->
+		<script>
+			// PWA manifest contents are usually loaded from manifest.json
+			// but, on BWWB's netweaver platform, JSON loaded from index file is restricted
+			// Hence, PWA manifest file is loaded from a public path and local file for development purpose
+			const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+			const manifestLink = document.createElement('link')
+			manifestLink.rel = 'manifest'
+			manifestLink.href = isLocal ? 'pwa-manifest.json' : '/sap/public/bc/ui2/services/sap/ui2/pwa-manifest.json'
+
+			document.head.appendChild(manifestLink)
+		</script>
+		<!-- <link rel="manifest" href="/pwa-manifest.json" /> -->
+		<!-- <link rel="manifest" href="/sap/public/bc/ui2/services/sap/ui2/pwa-manifest.json" /> -->
+		<!-- Add to home screen for Safari on iOS -->
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+		<meta name="apple-mobile-web-app-title" content="Mobility" />
+		<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+		<!-- Windows related -->
+		<meta name="msapplication-TileImage" content="icons/apple-touch-icon.png" />
+		<meta name="msapplication-TileColor" content="#386CC1" />
+		<link href="icons/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+		<link rel="stylesheet" href="css/loader.css" />
+
+		<script
+			id="sap-ui-bootstrap"
+			src="resources/sap-ui-core.js"
+			data-sap-ui-lib="sap.m, sap.f"
+			data-sap-ui-theme="sap_belize_plus"
+			data-sap-ui-preload="async"
+			data-sap-ui-resourceroots='{
+            "bwwb.fiori.zzmobility": "./"
+        }'
+			data-sap-ui-oninit="module:sap/ui/core/ComponentSupport"
+			data-sap-ui-compatVersion="edge"
+			data-sap-ui-async="true"
+			data-sap-ui-frameOptions="trusted"></script>
+
+		<!-- Register service worker -->
+		<script>
+			// if ('serviceWorker' in navigator) {
+			// 	if (navigator.serviceWorker.controller) {
+			// 		console.log('[Service-Worker-Registration] active service worker found, no need to register')
+			// 	} else {
+			// 		// Register the service worker
+			// 		navigator.serviceWorker
+			// 			.register('service-worker.js', {
+			// 				scope: './',
+			// 			})
+			// 			.then(function (reg) {
+			// 				console.log('[Service-Worker-Registration] Service worker has been registered for scope: ' + reg.scope)
+			// 			})
+			// 	}
+			// }
+			// const apiKey = 'AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg' // TEST PURPOSE
+		</script>
+		<script
+			src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBGpkS0o9Y6et0Ic1SIUhVTQfocI9rzlM8"></script>
+	</head>
+
+	<!--<script src="/sap/bc/ui5_ui5/sap/zzmobility/js/dom-to-image.min.js"></script>-->
+
+	<body class="sapUiBody sapUiSizeCompact" id="content">
+		<!-- Loading splash screen -->
+		<div id="busyIndicator">
+			<span class="loader"></span>
+		</div>
+		<div data-sap-ui-component data-name="bwwb.fiori.zzmobility" data-id="container"
+			data-settings='{"id" : "bwwb.fiori.zzmobility"}' data-handle-validation="true"></div>
+	</body>
+
+</html>

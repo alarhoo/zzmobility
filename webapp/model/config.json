@@ -1,0 +1,202 @@
+{
+  "Download": {
+    "init": ["WoOperationSet"],
+    "complete": [
+      "OrderListSet",
+      "WoOperationSet",
+      "PmactivityTypeSet",
+      "Floc_LtextSet",
+      "OrderLTextSet",
+      "UStatusSet",
+      "SystCondSet",
+      "PrioritySet",
+      "TruckSet",
+      "MeterReadingSet",
+      "AdditionalMeterSet"
+    ]
+  },
+  "ModelData": {
+    "helper": {
+      "offline": false,
+      "currentRoute": "",
+      "orderId": "",
+      "orderType": "",
+      "copyrightText": "",
+      "iconInfo": [
+        {
+          "title": "Unread",
+          "description": "The order has not been viewed in the current session.",
+          "icon": "sap-icon://email"
+        },
+        {
+          "title": "Read",
+          "description": "The order has been viewed in the current session.",
+          "icon": "sap-icon://email-read"
+        },
+        {
+          "title": "Update",
+          "description": "The order has received an update from the back office.",
+          "icon": "sap-icon://cause"
+        },
+        {
+          "title": "View After Update",
+          "description": "The order has viewed after an update from the back office.",
+          "icon": "sap-icon://sys-enter"
+        },
+        {
+          "title": "Edit",
+          "description": "The order has had the 'Start'/'Onsite' button pressed.",
+          "icon": "sap-icon://edit"
+        },
+        {
+          "title": "Error",
+          "description": "The order has an error that must be resolved prior to completing.",
+          "icon": "sap-icon://error"
+        }
+      ],
+      "workflowState": {
+        "onstart": {
+          "editableFields": true,
+          "buttons": {
+            "startVisible": false,
+            "startEnabled": false,
+            "holdVisible": true,
+            "holdEnabled": true,
+            "onsiteVisible": false,
+            "onsiteEnabled": false,
+            "saveVisible": true,
+            "saveEnabled": true,
+            "completeVisible": true,
+            "completeEnabled": true
+          },
+          "inProgress": true,
+          "onHold": false,
+          "onOnsite": false,
+          "onSaved": false,
+          "isCompleted": false
+        },
+        "onhold": {
+          "editableFields": false,
+          "buttons": {
+            "startVisible": false,
+            "startEnabled": false,
+            "holdVisible": false,
+            "holdEnabled": false,
+            "onsiteVisible": true,
+            "onsiteEnabled": true,
+            "saveVisible": true,
+            "saveEnabled": false,
+            "completeVisible": true,
+            "completeEnabled": false
+          },
+          "inProgress": false,
+          "onHold": true,
+          "onOnsite": false,
+          "onSaved": false,
+          "isCompleted": false
+        },
+        "onsite": {
+          "editableFields": true,
+          "buttons": {
+            "startVisible": false,
+            "startEnabled": false,
+            "holdVisible": true,
+            "holdEnabled": true,
+            "onsiteVisible": false,
+            "onsiteEnabled": false,
+            "saveVisible": true,
+            "saveEnabled": true,
+            "completeVisible": true,
+            "completeEnabled": true
+          },
+          "inProgress": true,
+          "onHold": false,
+          "onOnsite": true,
+          "onSaved": false,
+          "isCompleted": false
+        },
+        "onsave": {
+          "editableFields": false,
+          "buttons": {
+            "startVisible": false,
+            "startEnabled": false,
+            "holdVisible": false,
+            "holdEnabled": false,
+            "onsiteVisible": true,
+            "onsiteEnabled": true,
+            "saveVisible": true,
+            "saveEnabled": false,
+            "completeVisible": true,
+            "completeEnabled": false
+          },
+          "inProgress": false,
+          "onHold": false,
+          "onOnsite": false,
+          "onSaved": true,
+          "isCompleted": false
+        },
+        "oncomplete": {
+          "editableFields": false,
+          "buttons": {
+            "startVisible": false,
+            "startEnabled": false,
+            "holdVisible": false,
+            "holdEnabled": false,
+            "onsiteVisible": false,
+            "onsiteEnabled": false,
+            "saveVisible": false,
+            "saveEnabled": false,
+            "completeVisible": false,
+            "completeEnabled": false
+          },
+          "inProgress": false,
+          "onHold": false,
+          "onOnsite": false,
+          "onSaved": false,
+          "isCompleted": true
+        }
+      }
+    }
+  },
+  "General": {
+    "AutoRefreshFeatureOn": true,
+    "AutoRefreshIntervalInMins": 2,
+    "AutoRefreshCountDownTimer": 0,
+    "MessageDuration": 7000,
+    "RequestTimeout": 15000,
+    "DeltaRequestTimeout": 60000,
+    "SuperUser": true
+  },
+  "GoogleMap": {
+    "APIKey": "AIzaSyBGpkS0o9Y6et0Ic1SIUhVTQfocI9rzlM8"
+  },
+  "Offline": {
+    "OfflineFunctionality": true,
+    "RetryCount": 3,
+    "RetryInterval": 600000,
+    "UILimit": 50000,
+    "StorageLimit": 5242880
+  },
+  "AutoRefresh": {
+    "AutoRefreshFunctionality": true,
+    "RefreshInterval": 120000
+  },
+  "ImageQuality": {
+    "OfflineQuality": 20,
+    "OnlineQuality": 50,
+    "Height": 768,
+    "Width": 1024
+  },
+  "Email": {
+    "SendFeedback": {
+      "TO": "sreedhar.atluri@bwwb.org, vaishnavi.arvindkumar@cognizant.com",
+      "CC": "biraja.samal@cognizant.com, naresh.aavunuri@cognizant.com, mark.dietz@bwwb.org",
+      "BCC": ""
+    },
+    "ReportIssue": {
+      "TO": "sreedhar.atluri@bwwb.org, vaishnavi.arvindkumar@cognizant.com",
+      "CC": "biraja.samal@cognizant.com, naresh.aavunuri@cognizant.com, mark.dietz@bwwb.org",
+      "BCC": ""
+    }
+  }
+}

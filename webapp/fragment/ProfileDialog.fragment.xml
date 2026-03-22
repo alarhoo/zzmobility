@@ -1,0 +1,29 @@
+<c:FragmentDefinition
+  xmlns:form="sap.ui.layout.form"
+  xmlns="sap.m"
+  xmlns:c="sap.ui.core">
+  <Dialog
+    title="{i18n>Profile}"
+    icon="sap-icon://information">
+    <content>
+      <form:SimpleForm
+        layout="ResponsiveGridLayout"
+        labelSpanS="4"
+        labelSpanM="4">
+        <form:content>
+          <Label text="{i18n>Name}" />
+          <Text text="{download>/UserInfo/fullName}" />
+          <Label text="{i18n>UserID}" />
+          <Text text="{download>/UserInfo/id}" />
+          <Label text="{i18n>Email}" />
+          <Text text="{download>/UserInfo/email}" />
+        </form:content>
+      </form:SimpleForm>
+    </content>
+    <beginButton>
+      <Button
+        text="{i18n>Close}"
+        press="handleCloseProfileDialog" />
+    </beginButton>
+  </Dialog>
+</c:FragmentDefinition>

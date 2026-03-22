@@ -1,0 +1,499 @@
+<mvc:View
+  controllerName="bwwb.fiori.zzmobility.controller.Detail"
+  xmlns="sap.uxap"
+  xmlns:m="sap.m"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:l="sap.ui.layout"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:u="sap.ui.unified"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:core="sap.ui.core"
+  xmlns:gmap="bwwb.fiori.zzmobility.control"
+  displayBlock="true"
+  height="100%">
+  <ObjectPageLayout
+    id="idObjectPageLayout"
+    showTitleInHeaderContent="true"
+    upperCaseAnchorBar="false"
+    enableLazyLoading="true"
+    useIconTabBar="true"
+    showFooter="true">
+    <headerTitle>
+      <ObjectPageDynamicHeaderTitle backgroundDesign="Solid">
+        <expandedHeading>
+          <m:Title
+            text="{download>OrderType} / {download>Orderid} - {download>Description}"
+            wrapping="true"
+            class="sapUiSmallMarginEnd" />
+        </expandedHeading>
+        <expandedContent>
+          <m:Text text="{download>EquipmentDesc}" />
+        </expandedContent>
+        <snappedHeading>
+          <m:Title
+            text="{download>OrderType} / {download>Orderid} - {download>Description}"
+            wrapping="true" />
+        </snappedHeading>
+        <snappedContent>
+          <m:Text text="{download>EquipmentDesc}" />
+        </snappedContent>
+        <navigationActions>
+          <m:OverflowToolbarButton
+            type="Transparent"
+            icon="sap-icon://full-screen"
+            press=".handleFullScreen"
+            tooltip="{i18n>FCL.EnterFullscreenTooltip}"
+            visible="{= ${/actionButtonsInfo/midColumn/fullScreen} !== null }" />
+          <m:OverflowToolbarButton
+            type="Transparent"
+            icon="sap-icon://exit-full-screen"
+            press=".handleExitFullScreen"
+            tooltip="{i18n>FCL.ExitFullscreenTooltip}"
+            visible="{= ${/actionButtonsInfo/midColumn/exitFullScreen} !== null }" />
+          <m:OverflowToolbarButton
+            type="Transparent"
+            icon="sap-icon://decline"
+            press=".handleClose"
+            tooltip="{i18n>FCL.CloseTooltip}"
+            visible="{= ${/actionButtonsInfo/midColumn/closeColumn} !== null }" />
+        </navigationActions>
+      </ObjectPageDynamicHeaderTitle>
+    </headerTitle>
+    <headerContent>
+      <m:HeaderContainer
+        scrollStep="200"
+        scrollStepByItem="2">
+        <l:VerticalLayout class="sapUiTinyMarginEnd">
+          <m:ObjectStatus
+            title="{i18n>Detail.bpName}"
+            text="{= ${download>PartnerName} ? ${download>PartnerName} : 'NA'}"
+            state="{= ${download>PartnerName} ? 'None' : 'Warning' }" />
+          <m:ObjectStatus
+            title="{i18n>Detail.bpNum}"
+            text="{= ${download>PartnerNumber} ? ${download>PartnerNumber} : 'NA'}"
+            state="{= ${download>PartnerNumber} ? 'None' : 'Warning' }" />
+          <m:ObjectStatus
+            title="{i18n>Detail.telephone}"
+            text="{= ${download>Telephone} ? ${download>Telephone} : 'NA' }"
+            active="{= ${download>Telephone} ? true : false }"
+            state="{= ${download>Telephone} ? 'Success' : 'Warning' }"
+            press="handlePhonePress" />
+          <m:ObjectStatus
+            title="{i18n>Detail.workCenter}"
+            text="{= ${download>WorkCenter} ? ${download>WorkCenter} : 'NA' }"
+            state="{= ${download>WorkCenter} ? 'None' : 'Warning' }" />
+          <m:ObjectStatus
+            title="{i18n>Detail.premise}"
+            text="{= ${download>Premise} ? ${download>Premise} : 'NA' }"
+            state="{= ${download>Premise} ? 'None' : 'Warning' }" />
+        </l:VerticalLayout>
+        <l:VerticalLayout class="sapUiTinyMarginEnd">
+          <m:ObjectStatus
+            title="{i18n>Detail.serviceAddress}"
+            text="{download>HouseNo} {download>Street}, #{download>Supplement}, {download>City}, {download>State} - {download>PostalCode}"
+            active="{= ${download>City} ? true : false}"
+            state="Success"
+            icon="sap-icon://map"
+            press="onAddressObjectStatusPress">
+            <m:customData>
+              <core:CustomData
+                key="fullAddress"
+                value="{download>HouseNo} {download>Street}, {download>City} {download>State}-{download>PostalCode}" />
+            </m:customData>
+          </m:ObjectStatus>
+          <m:ObjectStatus
+            title="{i18n>Detail.serviceRequested}"
+            text="{
+              path: 'download>StartCons',
+              formatter: '.formatter.formatEdmDate'
+            }" />
+          <m:ObjectStatus
+            title="{i18n>Detail.MRU}"
+            text="{= ${download>MRU} ? ${download>MRU} : 'NA'}"
+            state="{= ${download>MRU} ? 'None' : 'Warning'}" />
+          <m:ObjectStatus
+            title="{i18n>Detail.dispathID}"
+            text="{= ${download>DispatchID} ? ${download>DispatchID} : 'NA'}"
+            state="{= ${download>DispatchID} ? 'None' : 'Warning'}" />
+          <m:ObjectStatus
+            title="{i18n>Detail.priority}"
+            class="sapUiSmallMarginBottom"
+            text="{
+              path: 'download>Priority',
+              formatter: '.formatter.getPriorityText'
+            }"
+            icon="{
+              path: 'download>Priority',
+              formatter: '.formatter.getPriorityIcon'
+            }"
+            state="{
+              path: 'download>Priority',
+              formatter: '.formatter.getPriorityState'
+            }" />
+        </l:VerticalLayout>
+        <l:VerticalLayout>
+          <m:ObjectStatus
+            title="{i18n>Detail.functLoc}"
+            text="{= ${download>FunctLoc} ? ${download>FunctLoc} : 'NA'}"
+            state="{= ${download>FunctLoc}.length > 0 ? 'None' : 'Warning'}" />
+          <m:ObjectStatus
+            title="{i18n>Detail.functLocDesc}"
+            text="{= ${download>FunclocDesc} ? ${download>FunclocDesc} : 'NA'}"
+            state="{= ${download>FunclocDesc}.length > 0 ? 'None' : 'Warning' }" />
+          <m:ObjectStatus
+            title="{i18n>Detail.material}"
+            text="{= ${download>Material} ? ${download>Material} : 'NA'}"
+            state="{= ${download>Material}.length > 0 ? 'None' : 'Warning'}" />
+          <m:ObjectStatus
+            title="{i18n>Detail.materialDesc}"
+            text="{= ${download>MaterialDesc} ? ${download>MaterialDesc} : 'NA'}"
+            state="{= ${download>MaterialDesc}.length > 0 ? 'None' : 'Warning' }" />
+          <m:ObjectStatus
+            title="{i18n>Detail.otherLocDesc}"
+            text="{= ${download>ZMobFunctionalLocationText} ? ${download>ZMobFunctionalLocationText} : 'NA'}"
+            state="{= ${download>ZMobFunctionalLocationText}.length > 0 ? 'None' : 'Warning' }" />
+        </l:VerticalLayout>
+      </m:HeaderContainer>
+    </headerContent>
+    <sections>
+      <ObjectPageSection
+        title="{i18n>Detail.sectionTitle}"
+        titleUppercase="false">
+        <subSections>
+          <ObjectPageSubSection
+            id="Section2"
+            mode="Expanded"
+            title="{i18n>Detail.sectionTitle}">
+            <blocks>
+              <form:SimpleForm
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4"
+                labelSpanM="12"
+                adjustLabelSpan="false"
+                columnsXL="2"
+                columnsM="2">
+                <form:content>
+                  <m:Label text="{i18n>Detail.ServiceRequested}" />
+                  <m:Select
+                    items="{
+                      path: 'download>ZMobServiceRequestedSet',
+                      sorter: {
+                        path: 'Ilart'
+                      }
+                    }"
+                    selectedKey="{download>Acttype}"
+                    showSecondaryValues="true"
+                    change="onServiceRequestedSelectChange"
+                    enabled="{= ${download>ZMobWorkflowState/editableFields} 
+                      &amp;&amp; (${download>Acttype} === '235' || ${download>Acttype} === '236' 
+                        || ${download>Acttype} === '237' || ${download>Acttype} === '238' || ${download>Acttype} === '239' 
+                        || ${download>Acttype} === '244' || ${download>Acttype} === '258') }">
+                    <core:ListItem
+                      key="{download>Ilart}"
+                      text="{download>Ilart} - {download>Ilatx}"
+                      additionalText="{download>Ilart}" />
+                  </m:Select>
+                  <m:Label
+                    text="{i18n>Detail.NewMeterNumber}"
+                    required="true"
+                    visible="{download>ZMobNewMeter}" />
+                  <m:Input
+                    value="{download>Zznmtrno}"
+                    type="Number"
+                    maxLength="18"
+                    change="onMeterNumberInputChange"
+                    editable="{download>ZMobWorkflowState/editableFields}"
+                    visible="{download>ZMobNewMeter}" />
+                  <m:Label
+                    text="{i18n>Detail.NewMeterRead}"
+                    required="true"
+                    visible="{download>ZMobNewMeter}" />
+                  <m:Input
+                    type="Number"
+                    value="{download>Zznreadng}"
+                    valueState="{
+                      parts: [{
+                        path: 'download>NewMeterRead'
+                      }, {
+                        path: 'download>Zznreadng'
+                      }],
+                      formatter: '.formatter.checkMeterReading'
+                    }"
+                    valueStateText="{
+                      parts: [{
+                        path: 'download>NewMeterRead'
+                      }, {
+                        path: 'download>Zznreadng'
+                      }],
+                      formatter: '.formatter.getMeterReadingErrorMessage'
+                    }"
+                    maxLength="17"
+                    change="onMeterReadInputChange"
+                    editable="{download>ZMobWorkflowState/editableFields}"
+                    visible="{download>ZMobNewMeter}">
+                    <m:customData>
+                      <core:CustomData
+                        key="ZMobNewMeter"
+                        value="{download>NewMeterRead}" />
+                    </m:customData>
+                  </m:Input>
+                  <m:Label
+                    text="{i18n>Detail.MeterNumber}"
+                    required="{= ${download>Zzomtrno} > 0}"
+                    visible="{download>ZMobOldMeter}" />
+                  <m:Input
+                    value="{download>Zzomtrno}"
+                    type="Number"
+                    maxLength="18"
+                    change="onMeterNumberInputChange"
+                    editable="{= ${download>ZMobWorkflowState/editableFields} &amp;&amp; ${download>Zzomtrno}.length === 0}"
+                    visible="{download>ZMobOldMeter}" />
+                  <m:Label
+                    text="{i18n>Detail.MeterRead}"
+                    required="{= ${download>OrderType} !== 'MT08'}"
+                    visible="{download>ZMobOldMeter}" />
+                  <m:Input
+                    type="Number"
+                    value="{download>Zzoreadng}"
+                    valueState="{
+                      parts: [{
+                        path: 'download>OldMeterRead'
+                      }, {
+                        path: 'download>Zzoreadng'
+                      }, {
+                        path: 'download>Acttype'
+                      }],
+                      formatter: '.formatter.checkMeterReading1'
+                    }"
+                    valueStateText="{
+                      parts: [{
+                        path: 'download>OldMeterRead'
+                      }, {
+                        path: 'download>Zzoreadng'
+                      }, {
+                        path: 'download>Acttype'
+                      }],
+                      formatter: '.formatter.getMeterReadingErrorMessage1'
+                    }"
+                    maxLength="17"
+                    change="onMeterReadInputChange"
+                    editable="{download>ZMobWorkflowState/editableFields}"
+                    visible="{download>ZMobOldMeter}" />
+                  <m:Label
+                    text="{i18n>Detail.MeterStatus}"
+                    required="true" />
+                  <m:Select
+                    enabled="{download>ZMobWorkflowState/editableFields}"
+                    items="{
+                      path: 'download>ZMobMeterStatusSet'
+                    }"
+                    selectedKey="{download>Systcond}"
+                    valueState="{= ${download>Systcond} === '' ? 'Error' : 'None' }"
+                    valueStateText="{i18n>METER_STATUS_VALUE_STATE}"
+                    showSecondaryValues="true">
+                    <core:ListItem
+                      key="{download>Anlzu}"
+                      text="{download>Anlzux}"
+                      additionalText="{download>Anlzu}" />
+                  </m:Select>
+                  <m:Label
+                    text="{i18n>Detail.Priority}"
+                    required="true" />
+                  <m:Select
+                    enabled="{download>ZMobWorkflowState/editableFields}"
+                    items="{
+                      path: 'download>ZMobPrioritySet',
+                      sorter: {
+                        path: 'Priok'
+                      }
+                    }"
+                    selectedKey="{download>Priority}"
+                    showSecondaryValues="true">
+                    <core:ListItem
+                      key="{download>Priok}"
+                      text="{download>Priokx}"
+                      additionalText="{download>Priok}" />
+                  </m:Select>
+                  <m:Label text="{i18n>Detail.UserStatus}" />
+                  <m:MultiComboBox
+                    editable="{download>ZMobWorkflowState/editableFields}"
+                    showSecondaryValues="true"
+                    items="{download>ZMobUserStatusSet}"
+                    selectedKeys="{= ${download>UserStatus}.split(' ') }"
+                    selectionFinish="onUStatusSelectionFinish">
+                    <core:ListItem
+                      key="{download>Txt04}"
+                      text="{download>Txt30}"
+                      additionalText="{download>Txt04}" />
+                  </m:MultiComboBox>
+                  <m:Label
+                    text="{i18n>Detail.DunningBalance}"
+                    visible="{= ${download>OrderType} === 'DC01' }" />
+                  <m:Input
+                    value="{download>DunningBalance}"
+                    editable="false"
+                    visible="{= ${download>OrderType} === 'DC01' }" />
+                  <core:Title text="" />
+                  <m:Label
+                    text="{i18n>Detail.PartyAtHome}"
+                    visible="{= ${download>ZMobOldMeter} || ${download>ZMobNewMeter}}" />
+                  <m:Switch
+                    state="{= ${download>Zzoprtyhome} === 'X' }"
+                    enabled="{download>ZMobWorkflowState/editableFields}"
+                    customTextOn="{i18n>Yes}"
+                    customTextOff="{i18n>No}"
+                    change="onPartySwitchChange"
+                    visible="{= ${download>ZMobOldMeter} || ${download>ZMobNewMeter}}" />
+                  <m:Label
+                    text="{i18n>Detail.MeterRegistering}"
+                    visible="{= ${download>ZMobOldMeter} || ${download>ZMobNewMeter}}" />
+                  <m:Switch
+                    state="{= ${download>Zzometerreg} === 'X' }"
+                    enabled="{download>ZMobWorkflowState/editableFields}"
+                    customTextOn="{i18n>Yes}"
+                    customTextOff="{i18n>No}"
+                    change="onMeterSwitchChange"
+                    visible="{= ${download>ZMobOldMeter} || ${download>ZMobNewMeter}}" />
+                  <m:Label text="{i18n>Detail.AdditionalComments}" />
+                  <m:TextArea
+                    value="{download>ZMobAdditionalComments}"
+                    maxLength="512"
+                    editable="{download>ZMobWorkflowState/editableFields}"
+                    valueLiveUpdate="true" />
+                  <m:Label text="{i18n>Detail.FinalComments}" />
+                  <m:TextArea
+                    value="{download>ZMobFinalComments} {download>ZMobAdditionalComments}"
+                    rows="6"
+                    cols="50"
+                    editable="false" />
+                </form:content>
+              </form:SimpleForm>
+              <!-- </ObjectPageLazyLoader> -->
+            </blocks>
+          </ObjectPageSubSection>
+          <ObjectPageSubSection title="{i18n>Detail.MeterReadSummary}">
+            <blocks>
+              <m:VBox>
+                <core:Fragment
+                  fragmentName="bwwb.fiori.zzmobility.fragment.MeterReadSummaryTable"
+                  type="XML" />
+                <!-- <core:Fragment
+                  fragmentName="bwwb.fiori.zzmobility.fragment.AdditionalMeterTable"
+                  type="XML" /> -->
+              </m:VBox>
+            </blocks>
+          </ObjectPageSubSection>
+        </subSections>
+      </ObjectPageSection>
+      <ObjectPageSection title="Attachments">
+        <subSections>
+          <ObjectPageSubSection class="attachmentSection">
+            <m:FlexBox direction="Column">
+              <m:items>
+                <m:HBox>
+                  <u:FileUploader
+                    id="fileUploader"
+                    name="imgFileUpload"
+                    class="sapUiSmallMarginBottom sapUiTinyMarginEnd"
+                    uploadUrl="/sap/opu/odata/sap/ZUTE_ERP_UT_WORK_ORDER_SRV/OrderAtchmtSet"
+                    multiple="true"
+                    maximumFilenameLength="55"
+                    maximumFileSize="10"
+                    tooltip="Upload work order picture"
+                    value="{download>Slug}"
+                    enabled="{download>ZMobWorkflowState/editableFields}"
+                    uploadComplete="handleUploadComplete"
+                    change="handleUploadValueChange"
+                    typeMissmatch="handleUploadTypeMissmatch"
+                    style="Emphasized"
+                    fileType="jpg,jpeg,png"
+                    placeholder="Choose a file for Upload..." />
+                  <m:Button
+                    id="idClearButton"
+                    icon="sap-icon://sys-cancel-2"
+                    type="Reject"
+                    visible="{= ${download>Imagestring} === '' ? false : true}"
+                    enabled="{download>ZMobWorkflowState/editableFields}"
+                    tooltip="Clear attachment"
+                    press="onAttchClearButtonPress" />
+                </m:HBox>
+                <m:Image
+                  id="idUploadedImage"
+                  src="{= ${download>Imagestring} !== '' ? 'data:image/(png|jpeg);base64,'+${download>Imagestring} : ''}"
+                  width="100%"
+                  height="auto" />
+              </m:items>
+            </m:FlexBox>
+          </ObjectPageSubSection>
+        </subSections>
+      </ObjectPageSection>
+      <ObjectPageSection title="{i18n>Detail.CommentsFeed}">
+        <subSections>
+          <ObjectPageSubSection
+            mode="Expanded"
+            id="Section3">
+            <blocks>
+              <core:Fragment
+                fragmentName="bwwb.fiori.zzmobility.fragment.CommentsFeed"
+                type="XML" />
+            </blocks>
+          </ObjectPageSubSection>
+        </subSections>
+      </ObjectPageSection>
+      <ObjectPageSection
+        id="idMapSection"
+        title="{i18n>Detail.MapRoute}"
+        visible="{= !${helper>/offline}}">
+        <subSections>
+          <ObjectPageSubSection
+            mode="Expanded"
+            id="Section4">
+            <blocks>
+              <m:VBox
+                id="idVBox"
+                width="100%">
+                <f:SimpleForm
+                  id="deviceSelectionForm"
+                  editable="true"
+                  labelSpanL="8"
+                  labelSpanM="8"
+                  layout="ResponsiveGridLayout">
+                  <f:content>
+                    <m:Label
+                      text="Want to open direction in default map? Please select your map"
+                      labelFor="deviceSelect"
+                      class="sapUiSmallMarginEnd" />
+                    <m:Select
+                      id="deviceSelect"
+                      items="{devices>/devices}"
+                      change=".onDeviceChange">
+                      <core:Item
+                        key="{devices>key}"
+                        text="{devices>text}" />
+                    </m:Select>
+                  </f:content>
+                </f:SimpleForm>
+                <gmap:GoogleMap
+                  addresses="{download>ZMobAddressForMap}"
+                  selectedOrder="{helper>/orderId}"
+                  height="500px" />
+              </m:VBox>
+            </blocks>
+          </ObjectPageSubSection>
+        </subSections>
+      </ObjectPageSection>
+    </sections>
+    <footer>
+      <!-- <m:OverflowToolbar>
+				<m:ToolbarSpacer />
+				<m:Button
+					type="Accept"
+					text="Save" />
+				<m:Button
+					type="Reject"
+					text="Cancel" />
+			</m:OverflowToolbar> -->
+    </footer>
+  </ObjectPageLayout>
+</mvc:View>

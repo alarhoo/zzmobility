@@ -1,0 +1,41 @@
+<c:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+	xmlns:l="sap.ui.layout">
+	<Popover
+		title="{i18n>Popover.OfflineList}"
+		placement="Top">
+		<beginButton>
+		</beginButton>
+		<content>
+			<l:VerticalLayout
+				class="sapUiContentPadding"
+				width="100%">
+				<l:content>
+					<Table items="{offline>/OfflineQueue}">
+						<columns>
+							<Column>
+								<Text text="{i18n>Popover.OrderID}" />
+							</Column>
+							<Column>
+								<Text text="{i18n>Popover.OrderType}" />
+							</Column>
+							<Column>
+								<Text text="{i18n>Popover.Action}" />
+							</Column>
+						</columns>
+						<items>
+							<ColumnListItem vAlign="Middle">
+								<cells>
+									<Text text="{offline>Orderid}" />
+									<Text text="{offline>OrderType}" />
+									<Text text="Operation Update" />
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</l:content>
+			</l:VerticalLayout>
+		</content>
+	</Popover>
+</c:FragmentDefinition>
